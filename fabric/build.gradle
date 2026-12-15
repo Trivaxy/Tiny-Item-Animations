@@ -1,23 +1,37 @@
 plugins {
-    id 'multiloader-loader'
-    id 'fabric-loom' version '1.10-SNAPSHOT'
+    id 'multiloader-common'
+    id 'net.fabricmc.fabric-loom'
 }
+
+// The common sources are compiled straight into the Fabric jar.
+sourceSets {
+    main {
+        java.srcDir rootProject.file('common/src/main/java')
+        resources.srcDir rootProject.file('common/src/main/resources')
+    }
+}
+
+fabricApi {
+    configureTests {
+        createSourceSet = true
+        modId = "tia-gametest"
+        enableGameTests = false
+        enableClientGameTests = true
+        eula = true
+    }
+}
+
 dependencies {
     minecraft "com.mojang:minecraft:${minecraft_version}"
-    mappings loom.layered() {
-        officialMojangMappings()
-        parchment("org.parchmentmc.data:parchment-${minecraft_version}:${parchment_version}@zip")
-    }
-    modImplementation "net.fabricmc:fabric-loader:${fabric_loader_version}"
+    implementation "net.fabricmc:fabric-loader:${fabric_loader_version}"
+    // The mod itself does not need Fabric API; the client gametests do.
+    gametestImplementation "net.fabricmc.fabric-api:fabric-api:${fabric_version}"
 }
 
 loom {
-    def aw = project(":common").file("src/main/resources/${mod_id}.accesswidener")
+    def aw = rootProject.file("common/src/main/resources/${mod_id}.accesswidener")
     if (aw.exists()) {
         accessWidenerPath.set(aw)
-    }
-    mixin {
-        defaultRefmapName.set("${mod_id}.refmap.json")
     }
     runs {
         client {

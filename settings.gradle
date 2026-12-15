@@ -10,7 +10,7 @@ pluginManagement {
                 }
             }
             filter {
-                includeGroup("net.fabricmc")
+                includeGroupAndSubgroups("net.fabricmc")
                 includeGroup("fabric-loom")
             }
         }
@@ -42,11 +42,11 @@ pluginManagement {
 }
 
 plugins {
-    id 'org.gradle.toolchains.foojay-resolver-convention' version '0.8.0'
+    id 'org.gradle.toolchains.foojay-resolver-convention' version '1.0.0'
 }
 
 // This should match the folder name of the project, or else IDEA may complain (see https://youtrack.jetbrains.com/issue/IDEA-317606)
 rootProject.name = 'Tiny-Item-Animations'
-include("common")
+// Only the Fabric build is set up for Minecraft 26.4. The fabric project compiles the common
+// sources itself; the common and neoforge folders are kept but not built.
 include("fabric")
-include("neoforge")

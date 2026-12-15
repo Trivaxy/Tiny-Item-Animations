@@ -1,0 +1,14 @@
+{
+  "schemaVersion": 1,
+  "id": "tia-gametest",
+  "version": "1.0.0",
+  "environment": "client",
+  "entrypoints": {
+    "fabric-client-gametest": [
+      "xyz.trivaxy.tia.test.TinyItemAnimationsClientTest"
+    ]
+  },
+  "depends": {
+    "tia": "*"
+  }
+}
